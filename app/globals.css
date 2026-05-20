@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "katex/dist/katex.min.css";
+
+:root {
+  --bg-grad-1: radial-gradient(1200px 600px at 20% 0%, rgba(56, 189, 248, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 80% 30%, rgba(139, 92, 246, 0.08), transparent 60%),
+    radial-gradient(800px 600px at 50% 100%, rgba(212, 175, 55, 0.07), transparent 60%);
+  --grid: linear-gradient(transparent 95%, rgba(255, 255, 255, 0.05) 95%) 0 0/24px 24px,
+    linear-gradient(90deg, transparent 95%, rgba(255, 255, 255, 0.05) 95%) 0 0/24px 24px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Light theme */
+html:not(.dark) body {
+  background-color: #f6f7f9;
+  color: #0d0f17;
+  background-image: radial-gradient(1200px 600px at 20% 0%, rgba(2, 132, 199, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 80% 30%, rgba(139, 92, 246, 0.08), transparent 60%),
+    radial-gradient(800px 600px at 50% 100%, rgba(212, 175, 55, 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Dark theme */
+html.dark body {
+  background-color: #0a0c14;
+  color: #eceef2;
+  background-image: var(--bg-grad-1);
+  background-attachment: fixed;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+html:not(.dark) .glass-strong {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+}
+
+.subtle-grid {
+  background-image: var(--grid);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 130, 150, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 130, 150, 0.4);
+}
+
+/* Focus ring */
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.focus-ring:focus-visible {
+  outline-color: rgba(56, 189, 248, 0.6);
+  outline-offset: 3px;
+}
+
+/* Number input arrows reset */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Animated gradient title */
+.gradient-text {
+  background: linear-gradient(120deg, #38bdf8 0%, #818cf8 35%, #d4af37 75%, #f472b6 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+.line-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.18), transparent);
+}
+html:not(.dark) .line-divider {
+  background: linear-gradient(to right, transparent, rgba(15, 23, 42, 0.12), transparent);
+}
+
+/* Marker for flagged questions */
+.flagged-bullet::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f59e0b;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+}
+
+/* Print styles for PDF-like preview */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
